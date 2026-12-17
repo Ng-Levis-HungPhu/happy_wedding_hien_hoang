@@ -53,3 +53,39 @@ footer { min-height: 70px; border-top: 1px solid var(--line); justify-content: c
 .cover h1 {
   font-size: clamp(2.6rem, 3.25vw, 3.5rem);
 }
+
+/* LÃ¡ vÃ ng á»Ÿ hai lá» thiá»‡p. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html::before,
+  html::after,
+  body::after {
+    content: "";
+    position: fixed;
+    top: -28px;
+    z-index: 2;
+    pointer-events: none;
+    width: var(--leaf-size, 18px);
+    height: calc(var(--leaf-size, 18px) * .54);
+    border-radius: 2% 85% 4% 85%;
+    background: linear-gradient(28deg, #ab7d35 0%, #d2a75a 46%, #efcf83 49%, #c0984b 52%, #ddba72 100%);
+    animation: drifting-leaf var(--fall-time, 20s) linear var(--fall-delay, -3s) infinite;
+  }
+
+  html::before { left: 3%; }
+  html::after { right: 4%; --leaf-size: 15px; --fall-time: 24s; --fall-delay: -15s; }
+  body::after { left: 7%; --leaf-size: 12px; --fall-time: 27s; --fall-delay: -10s; }
+
+  @keyframes drifting-leaf {
+    0%   { transform: translate(0, 0) rotate(-30deg); opacity: 0; }
+    12%  { opacity: .68; }
+    25%  { transform: translate(10px, 26vh) rotate(25deg) scaleX(.85); }
+    50%  { transform: translate(-6px, 52vh) rotate(-36deg) scaleX(.65); }
+    75%  { transform: translate(9px, 78vh) rotate(18deg) scaleX(.93); }
+    90%  { opacity: .55; }
+    100% { transform: translate(-2px, calc(100vh + 36px)) rotate(-20deg); opacity: 0; }
+  }
+}
+
+@media (max-width: 720px) {
+  body::after { content: none; }
+}
